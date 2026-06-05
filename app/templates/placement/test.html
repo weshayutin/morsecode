@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Placement Test - Morse Code Learner{% endblock %}
+{% block content %}
+<div class="placement-container">
+    <div class="progress-bar">
+        <div class="progress-fill" style="width: {{ (index / total * 100) | int }}%"></div>
+    </div>
+    <p class="question-counter">Question {{ index + 1 }} of {{ total }}</p>
+
+    {% if last_correct is defined %}
+    <div class="flash flash-{{ 'success' if last_correct else 'error' }}">
+        {{ "Correct!" if last_correct else "Not quite." }}
+    </div>
+    {% endif %}
+
+    <div class="question-card">
+        <h2>{{ question.prompt }}</h2>
+
+        <form method="POST" action="{{ url_for('placement.answer') }}">
+            <input type="hidden" name="question_index" value="{{ index }}">
+
+            {% if question.options %}
+            <div class="options-grid">
+                {% for option in question.options %}
+                <label class="option-label">
+                    <input type="radio" name="answer" value="{{ option }}" required>
+                    <span class="option-text">{{ option }}</span>
+                </label>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="form-group">
+                <input type="text" name="answer" class="form-input answer-input"
+                       placeholder="Type your answer" required autocomplete="off">
+            </div>
+            {% endif %}
+
+            <button type="submit" class="btn btn-primary">
+                {% if index + 1 >= total %}See Results{% else %}Next{% endif %}
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

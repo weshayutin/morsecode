@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Your Level - Morse Code Learner{% endblock %}
+{% block content %}
+<div class="results-container">
+    <h1>Placement Complete!</h1>
+    <div class="results-score">
+        <div class="score-circle">
+            <span class="score-number">{{ correct }}</span>
+            <span class="score-total">/ {{ total }}</span>
+        </div>
+    </div>
+    <p class="results-level">Your level: <strong class="skill-badge skill-{{ level }}">{{ level | title }}</strong></p>
+    <p class="results-message">
+        {% if level == 'beginner' %}
+        Great start! We'll begin with the basics — individual letters and their Morse code patterns.
+        {% elif level == 'intermediate' %}
+        Nice work! You already know some Morse code. We'll start you with common words and phrases.
+        {% else %}
+        Impressive! You've got solid Morse code skills. Jump right into sentences and mixed challenges.
+        {% endif %}
+    </p>
+    <a href="{{ url_for('main.dashboard') }}" class="btn btn-primary btn-large">Go to Dashboard</a>
+</div>
+{% endblock %}

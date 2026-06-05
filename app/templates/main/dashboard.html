@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Morse Code Learner{% endblock %}
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        <img src="{{ url_for('static', filename='avatars/' + current_user.avatar_id) }}" alt="avatar" class="avatar-large">
+        <div class="dashboard-greeting">
+            <h1>Hello, {{ current_user.username }}!</h1>
+            <p class="skill-badge skill-{{ current_user.skill_level }}">{{ current_user.skill_level | title }}</p>
+        </div>
+    </div>
+
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="stat-value">{{ current_user.xp_points }}</div>
+            <div class="stat-label">XP Earned</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ current_user.current_streak }}</div>
+            <div class="stat-label">Day Streak</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ current_user.longest_streak }}</div>
+            <div class="stat-label">Best Streak</div>
+        </div>
+    </div>
+
+    <h2>Your Lessons</h2>
+    <div class="lesson-grid">
+        {% for lesson in lessons %}
+        {% set prog = lesson_progress.get(lesson.id, {}) %}
+        <div class="lesson-card">
+            <h3>{{ lesson.name }}</h3>
+            <p class="lesson-level">{{ lesson.level | title }}</p>
+            {% if prog.get('attempts', 0) > 0 %}
+            <p class="lesson-score">Best: {{ prog.best_score }} pts</p>
+            {% endif %}
+            <a href="{{ url_for('exercises.lessons') }}?lesson={{ lesson.id }}" class="btn btn-small">Practice</a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="quick-actions">
+        <h2>Quick Practice</h2>
+        <div class="action-grid">
+            <a href="{{ url_for('exercises.flashcard', lesson_id=lessons[0].id) }}" class="btn btn-secondary">Flashcards</a>
+            <a href="{{ url_for('exercises.multiple_choice', lesson_id=lessons[0].id) }}" class="btn btn-secondary">Multiple Choice</a>
+            <a href="{{ url_for('exercises.reference') }}" class="btn btn-secondary">Morse Reference</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

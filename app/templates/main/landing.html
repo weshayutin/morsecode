@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Morse Code Learner{% endblock %}
+{% block content %}
+<div class="landing">
+    <div class="landing-hero">
+        <h1>Learn Morse Code</h1>
+        <p class="landing-subtitle">Master the universal language of dots and dashes through fun, interactive exercises.</p>
+        <div class="morse-decoration">
+            <span class="morse-text">.... . .-.. .-.. ---</span>
+            <span class="morse-translation">H E L L O</span>
+        </div>
+        <div class="landing-actions">
+            <a href="{{ url_for('auth.signup') }}" class="btn btn-primary btn-large">Get Started</a>
+            <a href="{{ url_for('auth.login') }}" class="btn btn-secondary btn-large">Log In</a>
+        </div>
+    </div>
+    <div class="landing-features">
+        <div class="feature-card">
+            <div class="feature-icon">&#x1F4DA;</div>
+            <h3>5 Exercise Types</h3>
+            <p>Flashcards, multiple choice, fill-in-the-blank, encoding, and decoding.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#x1F3AF;</div>
+            <h3>Skill-Based Learning</h3>
+            <p>Take a placement test and start at your level.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#x2B50;</div>
+            <h3>Track Your Progress</h3>
+            <p>Earn XP, build streaks, and customize your avatar.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

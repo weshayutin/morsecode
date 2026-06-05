@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Profile - Morse Code Learner{% endblock %}
+{% block content %}
+<div class="profile-container">
+    <div class="profile-header">
+        <img src="{{ url_for('static', filename='avatars/' + current_user.avatar_id) }}" alt="avatar" class="avatar-large">
+        <div>
+            <h1>{{ current_user.username }}</h1>
+            <span class="skill-badge skill-{{ current_user.skill_level }}">{{ current_user.skill_level | title }}</span>
+        </div>
+    </div>
+
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="stat-value">{{ current_user.xp_points }}</div>
+            <div class="stat-label">Total XP</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ current_user.current_streak }}</div>
+            <div class="stat-label">Current Streak</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ current_user.longest_streak }}</div>
+            <div class="stat-label">Best Streak</div>
+        </div>
+    </div>
+
+    <h2>Change Avatar</h2>
+    <form method="POST" action="{{ url_for('profile.change_avatar') }}">
+        <div class="avatar-grid">
+            {% for avatar in avatars %}
+            <div class="avatar-option {% if current_user.avatar_id == avatar %}selected{% endif %}"
+                 data-avatar="{{ avatar }}" onclick="selectAvatar(this, '{{ avatar }}')">
+                <img src="{{ url_for('static', filename='avatars/' + avatar) }}" alt="{{ avatar }}">
+            </div>
+            {% endfor %}
+        </div>
+        <input type="hidden" name="avatar_id" id="avatar-input" value="{{ current_user.avatar_id }}">
+        <button type="submit" class="btn btn-primary">Save Avatar</button>
+    </form>
+
+    <h2>Settings</h2>
+    <form method="POST" action="{{ url_for('profile.retake_placement') }}">
+        <p>Current level: <strong>{{ current_user.skill_level | title }}</strong></p>
+        <button type="submit" class="btn btn-secondary">Retake Placement Test</button>
+    </form>
+
+    {% if recent_progress %}
+    <h2>Recent Activity</h2>
+    <table class="activity-table">
+        <thead>
+            <tr><th>Lesson</th><th>Type</th><th>Score</th><th>Date</th></tr>
+        </thead>
+        <tbody>
+            {% for p in recent_progress %}
+            <tr>
+                <td>{{ p.lesson_id }}</td>
+                <td>{{ p.exercise_type }}</td>
+                <td>{{ p.score }} / {{ p.max_score }}</td>
+                <td>{{ p.completed_at.strftime('%b %d, %Y') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Flashcards: {{ lesson.name }} - Morse Code Learner{% endblock %}
+{% block content %}
+<div class="exercise-container">
+    <h1>Flashcards: {{ lesson.name }}</h1>
+    <p class="exercise-subtitle">Click each card to reveal the answer</p>
+    <div class="flashcard-grid">
+        {% for card in cards %}
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <span class="morse-display">{{ card.morse }}</span>
+                </div>
+                <div class="flashcard-back">
+                    <span class="letter-display">{{ card.character }}</span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="exercise-actions">
+        <a href="{{ url_for('exercises.flashcard', lesson_id=lesson.id) }}" class="btn btn-secondary">Shuffle &amp; Restart</a>
+        <a href="{{ url_for('exercises.lessons') }}" class="btn btn-primary">Back to Lessons</a>
+    </div>
+</div>
+{% endblock %}

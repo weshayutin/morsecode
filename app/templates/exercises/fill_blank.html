@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Fill in the Blank: {{ lesson.name }}{% endblock %}
+{% block content %}
+<div class="exercise-container">
+    <div class="progress-bar">
+        <div class="progress-fill" style="width: {{ (index / total * 100) | int }}%"></div>
+    </div>
+    <p class="question-counter">Question {{ index + 1 }} of {{ total }} | Score: {{ score }}</p>
+    {% if last_correct is defined %}
+    <div class="flash flash-{{ 'success' if last_correct else 'error' }}">
+        {{ "Correct!" if last_correct else "Not quite — try the next one!" }}
+    </div>
+    {% endif %}
+    <div class="question-card">
+        <h2>Fill in the missing letter</h2>
+        <div class="morse-display morse-large">{{ question.display }}</div>
+        <p class="hint-text">The blank shows the Morse code for the missing letter.</p>
+        <form method="POST">
+            <div class="form-group">
+                <input type="text" name="answer" class="form-input answer-input"
+                       maxlength="1" placeholder="?" required autocomplete="off" autofocus>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

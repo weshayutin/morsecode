@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Multiple Choice: {{ lesson.name }}{% endblock %}
+{% block content %}
+<div class="exercise-container">
+    <div class="progress-bar">
+        <div class="progress-fill" style="width: {{ (index / total * 100) | int }}%"></div>
+    </div>
+    <p class="question-counter">Question {{ index + 1 }} of {{ total }} | Score: {{ score }}</p>
+    {% if last_correct is defined %}
+    <div class="flash flash-{{ 'success' if last_correct else 'error' }}">
+        {% if last_correct %}Correct!{% else %}Wrong — the answer was {{ correct_answer }}.{% endif %}
+    </div>
+    {% endif %}
+    <div class="question-card">
+        <h2>What letter is this?</h2>
+        <div class="morse-display morse-large">{{ question.morse }}</div>
+        <form method="POST">
+            <div class="options-grid">
+                {% for option in question.options %}
+                <label class="option-label">
+                    <input type="radio" name="answer" value="{{ option }}" required>
+                    <span class="option-text">{{ option }}</span>
+                </label>
+                {% endfor %}
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

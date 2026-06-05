@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Morse Code Reference{% endblock %}
+{% block content %}
+<div class="reference-container">
+    <h1>Morse Code Reference</h1>
+    <h2>Letters</h2>
+    <div class="reference-grid">
+        {% for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" %}
+        <div class="reference-card">
+            <span class="ref-letter">{{ letter }}</span>
+            <span class="ref-morse">{{ morse_code[letter] }}</span>
+        </div>
+        {% endfor %}
+    </div>
+    <h2>Numbers</h2>
+    <div class="reference-grid">
+        {% for digit in "0123456789" %}
+        <div class="reference-card">
+            <span class="ref-letter">{{ digit }}</span>
+            <span class="ref-morse">{{ morse_code[digit] }}</span>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="reference-tips">
+        <h2>How to Read Morse Code</h2>
+        <p><code>.</code> = dot (short signal) &nbsp;&nbsp; <code>-</code> = dash (long signal)</p>
+        <p>Space between letters &nbsp;&nbsp; <code>/</code> between words</p>
+        <p>Example: <code>.... . .-.. .-.. --- / .-- --- .-. .-.. -..</code> = HELLO WORLD</p>
+    </div>
+</div>
+{% endblock %}

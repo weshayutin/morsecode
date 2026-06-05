@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Decode Morse: {{ lesson.name }}{% endblock %}
+{% block content %}
+<div class="exercise-container">
+    <div class="progress-bar">
+        <div class="progress-fill" style="width: {{ (index / total * 100) | int }}%"></div>
+    </div>
+    <p class="question-counter">Question {{ index + 1 }} of {{ total }} | Score: {{ score }}</p>
+    {% if last_correct is defined %}
+    <div class="flash flash-{{ 'success' if last_correct else 'error' }}">
+        {% if last_correct %}Correct!{% else %}The answer was: <strong>{{ correct_answer }}</strong>{% endif %}
+    </div>
+    {% endif %}
+    <div class="question-card">
+        <h2>Decode this Morse code:</h2>
+        <div class="morse-display morse-large">{{ question.morse }}</div>
+        <form method="POST">
+            <div class="form-group">
+                <input type="text" name="answer" class="form-input answer-input"
+                       placeholder="Type the letter" required autocomplete="off" autofocus>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

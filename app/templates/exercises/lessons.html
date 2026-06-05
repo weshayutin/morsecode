@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Lessons - Morse Code Learner{% endblock %}
+{% block content %}
+<div class="lessons-container">
+    <h1>Lessons</h1>
+    <div class="lesson-grid">
+        {% for lesson in lessons %}
+        <div class="lesson-card lesson-{{ lesson.level }}">
+            <h3>{{ lesson.name }}</h3>
+            <span class="skill-badge skill-{{ lesson.level }}">{{ lesson.level | title }}</span>
+            <div class="lesson-exercises">
+                <a href="{{ url_for('exercises.flashcard', lesson_id=lesson.id) }}" class="btn btn-small">Flashcards</a>
+                <a href="{{ url_for('exercises.multiple_choice', lesson_id=lesson.id) }}" class="btn btn-small">Multiple Choice</a>
+                <a href="{{ url_for('exercises.fill_blank', lesson_id=lesson.id) }}" class="btn btn-small">Fill Blank</a>
+                <a href="{{ url_for('exercises.translate', lesson_id=lesson.id) }}" class="btn btn-small">Translate</a>
+                <a href="{{ url_for('exercises.decode', lesson_id=lesson.id) }}" class="btn btn-small">Decode</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

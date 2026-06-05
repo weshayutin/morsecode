@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Results - Morse Code Learner{% endblock %}
+{% block content %}
+<div class="results-container">
+    <h1>{{ results.exercise_type }} Complete!</h1>
+    <div class="results-score">
+        <div class="score-circle">
+            <span class="score-number">{{ results.score }}</span>
+            <span class="score-total">/ {{ results.total }}</span>
+        </div>
+    </div>
+    <p class="results-xp">+{{ results.xp }} XP earned!</p>
+    {% set pct = (results.score / results.total * 100) | int %}
+    {% if pct == 100 %}
+    <p class="results-message">Perfect score! Amazing work!</p>
+    {% elif pct >= 70 %}
+    <p class="results-message">Great job! Keep practicing to master it.</p>
+    {% elif pct >= 40 %}
+    <p class="results-message">Good effort! Review the reference chart and try again.</p>
+    {% else %}
+    <p class="results-message">Keep at it! Practice makes perfect.</p>
+    {% endif %}
+    <div class="results-actions">
+        <a href="{{ url_for('exercises.lessons') }}?lesson={{ results.lesson_id }}" class="btn btn-secondary">Try Again</a>
+        <a href="{{ url_for('exercises.lessons') }}" class="btn btn-secondary">All Lessons</a>
+        <a href="{{ url_for('main.dashboard') }}" class="btn btn-primary">Dashboard</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,6 +1,11 @@
 from app.exercises import bp
 
 
-@bp.route("/")
-def index():
-    return "exercises placeholder"
+@bp.route("/lessons")
+def lessons():
+    return "lessons placeholder"
+
+
+@bp.route("/reference")
+def reference():
+    return "reference placeholder"

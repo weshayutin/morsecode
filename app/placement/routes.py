@@ -1,6 +1,8 @@
+from flask_login import login_required
 from app.placement import bp
 
 
 @bp.route("/")
-def index():
-    return "placement placeholder"
+@login_required
+def start():
+    return "placement test placeholder"

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Sign Up - Morse Code Learner{% endblock %}
+{% block content %}
+<div class="auth-container">
+    <h1>Sign Up</h1>
+    <form method="POST" class="auth-form">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+            <label for="username">{{ form.username.label.text }}</label>
+            {{ form.username(class="form-input", placeholder="Pick a username") }}
+            {% for error in form.username.errors %}
+            <span class="form-error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        <div class="form-group">
+            <label for="email">{{ form.email.label.text }}</label>
+            {{ form.email(class="form-input", placeholder="you@example.com") }}
+            {% for error in form.email.errors %}
+            <span class="form-error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        <div class="form-group">
+            <label for="password">{{ form.password.label.text }}</label>
+            {{ form.password(class="form-input", placeholder="At least 6 characters") }}
+            {% for error in form.password.errors %}
+            <span class="form-error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        <div class="form-group">
+            <label for="confirm_password">{{ form.confirm_password.label.text }}</label>
+            {{ form.confirm_password(class="form-input", placeholder="Repeat your password") }}
+            {% for error in form.confirm_password.errors %}
+            <span class="form-error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        <div class="form-group">
+            <label>Choose Your Avatar</label>
+            <div class="avatar-grid" id="avatar-grid">
+                {% for avatar in ['fox.svg','owl.svg','cat.svg','dog.svg','bear.svg','robot.svg','astronaut.svg','ninja.svg','wizard.svg','dragon.svg','penguin.svg','unicorn.svg','panda.svg','rocket.svg','star.svg'] %}
+                <div class="avatar-option {% if loop.first %}selected{% endif %}" data-avatar="{{ avatar }}" onclick="selectAvatar(this, '{{ avatar }}')">
+                    <img src="{{ url_for('static', filename='avatars/' + avatar) }}" alt="{{ avatar }}">
+                </div>
+                {% endfor %}
+            </div>
+            {{ form.avatar_id(id="avatar-input") }}
+        </div>
+        <button type="submit" class="btn btn-primary">Create Account</button>
+    </form>
+    <p class="auth-link">Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+</div>
+{% endblock %}

@@ -33,6 +33,7 @@ def create_app(config_class="config.Config"):
         return render_template("errors/500.html"), 500
 
     with app.app_context():
+        from . import models  # noqa: F401
         db.create_all()
 
     return app
